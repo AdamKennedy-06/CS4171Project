@@ -1,0 +1,50 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+
+public class SceneDoor : Interactable
+{
+    public string sceneToLoad = "Room1";
+    public string spawnpointId = "Default";
+
+    public string requiredKeyId = "";
+    public bool consumeKey = false;
+    public string lockedMessage = "It's locked. You need a key.";
+
+    public AudioSource unlockSound;
+    public AudioSource lockedSound;
+
+    public static string NextSpawnId = "";
+    private bool showLockedMessage;
+
+    private void Awake()
+    {
+        prompt = "Press E to open the door";
+    }
+
+    public override string GetPrompt()
+    {
+        bool locked = !string.IsNullOrEmpty(requiredKeyId) && !PlayerInventory.Has(requiredKeyId);
+        return locked ? "Locked" : "Press E to open the door";
+    }
+
+    public override void Interact()
+    {
+        if(!string.IsNullOrEmpty(requiredKeyId) && !PlayerInventory.Has(requiredKeyId))
+        {
+            if (lockedSound != null) lockedSound.Play();
+            Debug.Log(lockedMessage);
+            return;
+        }
+
+        if (consumeKey && !string.IsNullOrEmpty(requiredKeyId))
+            PlayerInventory.Remove(requiredKeyId);
+
+        if (unlockSound != null) unlockSound.Play();
+
+        NextSpawnId = spawnpointId;
+        SceneManager.LoadScene(sceneToLoad);
+    }
+
+}
