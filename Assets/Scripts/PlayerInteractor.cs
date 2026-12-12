@@ -34,4 +34,10 @@ public class PlayerInteractor : MonoBehaviour
             current.Interact();
     }
 
+
+    public void TryInteract()
+    {
+        if (current != null) current.Interact();
+    }
+
 }

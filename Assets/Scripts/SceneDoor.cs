@@ -20,13 +20,13 @@ public class SceneDoor : Interactable
 
     private void Awake()
     {
-        prompt = "Press E to open the door";
+        prompt = "Tap Use to open door";
     }
 
     public override string GetPrompt()
     {
         bool locked = !string.IsNullOrEmpty(requiredKeyId) && !PlayerInventory.Has(requiredKeyId);
-        return locked ? "Locked" : "Press E to open the door";
+        return locked ? "Locked" : "Tap Use to open door";
     }
 
     public override void Interact()
@@ -34,7 +34,7 @@ public class SceneDoor : Interactable
         if(!string.IsNullOrEmpty(requiredKeyId) && !PlayerInventory.Has(requiredKeyId))
         {
             if (lockedSound != null) lockedSound.Play();
-            Debug.Log(lockedMessage);
+            MessageDisplay.Show(lockedMessage);
             return;
         }
 

@@ -32,14 +32,14 @@ public class SearchableFurniture : Interactable
         if (movingPart == null) movingPart = transform;
         closedPos = movingPart.localPosition;
         closedRot = movingPart.localRotation;
-        prompt = "Press E to open";
+        prompt = "Tap Use to open";
     }
 
     public override string GetPrompt()
     {
         if (isMoving) return "";
-        if (!isOpen) return "Press E to open";
-        return canClose ? "Press E to close" : "";
+        if (!isOpen) return "Tap Use to open";
+        return canClose ? "Tap Use to close" : "";
     }
 
     public override void Interact()
@@ -59,9 +59,9 @@ public class SearchableFurniture : Interactable
                 lastMessage = foundMessage;
             } else
             {
-                lastMessage = emptyMessage;
+                lastMessage = string.IsNullOrWhiteSpace(emptyMessage) ? "Nothing Here." : emptyMessage; 
             }
-            Debug.Log(lastMessage);
+            MessageDisplay.Show(lastMessage); 
         }
         else if (canClose)
         {
