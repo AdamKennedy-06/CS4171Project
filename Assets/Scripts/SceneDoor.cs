@@ -15,6 +15,9 @@ public class SceneDoor : Interactable
     public AudioSource unlockSound;
     public AudioSource lockedSound;
 
+    public float loadDelay = 0.6f;
+    private bool loading;
+
     public static string NextSpawnId = "";
     private bool showLockedMessage;
 
@@ -38,12 +41,20 @@ public class SceneDoor : Interactable
             return;
         }
 
+        if (loading) return;
+        loading = true;
+
         if (consumeKey && !string.IsNullOrEmpty(requiredKeyId))
             PlayerInventory.Remove(requiredKeyId);
 
         if (unlockSound != null) unlockSound.Play();
+        StartCoroutine(LoadAfterDelay());
+    }
 
+    private IEnumerator LoadAfterDelay()
+    {
         NextSpawnId = spawnpointId;
+        yield return new WaitForSeconds(loadDelay);
         SceneManager.LoadScene(sceneToLoad);
     }
 

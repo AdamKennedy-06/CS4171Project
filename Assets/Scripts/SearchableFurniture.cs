@@ -18,6 +18,7 @@ public class SearchableFurniture : Interactable
 
 
     public AudioSource openSound;
+    public AudioSource keyFoundSound;
     public GameObject keyVisual;
 
     private bool isOpen;
@@ -57,6 +58,7 @@ public class SearchableFurniture : Interactable
                 PlayerInventory.Add(keyIdInside);
                 if (keyVisual != null) keyVisual.SetActive(false);
                 lastMessage = foundMessage;
+                if (keyFoundSound != null) keyFoundSound.Play();
             } else
             {
                 lastMessage = string.IsNullOrWhiteSpace(emptyMessage) ? "Nothing Here." : emptyMessage; 
