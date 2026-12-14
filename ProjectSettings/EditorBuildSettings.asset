@@ -14,4 +14,13 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Room1.unity
     guid: b56de722ecb9efc4c8acce2460b4bfdd
+  - enabled: 1
+    path: Assets/Scenes/Room2.unity
+    guid: fb87b085ecdf6624193e6ae1dae702f3
+  - enabled: 1
+    path: Assets/Scenes/WinScene.unity
+    guid: 3dffddf403754a0429c052f5ab1efcf9
+  - enabled: 1
+    path: Assets/Scenes/JumpscareScene.unity
+    guid: 9d068d0bc1775064f961d3876d1504c3
   m_configObjects: {}
