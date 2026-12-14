@@ -1,2 +1,2 @@
-# CS4171Project
-This is the repository for our CS4171 Project
+# CS4071Project
+This is the repository for our CS4071 Project
